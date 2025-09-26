@@ -1,0 +1,1269 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+body {
+  background-color: #fff0f6;
+  color: #333;
+  line-height: 1.6;/*hauteur de ligne pour aérer le texte*/
+  min-height: 100vh;
+}
+
+.navbar, footer {
+  position: absolute;/*pour les supperposer à l'image*/
+  width: 100%;
+  left: 0;
+  color: white;
+  
+}
+#accueil .navbar {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  z-index: 3;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+/* FOOTER */
+#accueil footer {
+  position: absolute;
+  width: 100%;
+  z-index: 3;
+  text-align: center;
+  padding: 15px 0;
+   background-color: rgba(13, 13, 13, 0.4);
+  bottom: 0;
+
+}
+.navbar ul {
+  list-style: none;/*enlève les puces des listes*/
+  display: flex;/*affiche les éléments de la lite sur une ligne (flexbox)*/
+  justify-content: flex-start;/*aligne les éléments à gauche*/
+  padding-left: 30px;/*ajoute un espacement à gauche de la liste*/
+  gap: 30px;/*espace horizontale entre les éléments de la liste*/
+}
+
+.navbar ul li a {
+  color: white;
+  text-decoration: none;/*supprime les soulignements par défaut des liens*/
+  font-weight: 600;/*met en gras*/
+  font-size: 1.1rem;/*taille du texte un peu plus grande que la normale*/
+  padding: 8px 15px;/*espacement intérieur du lien pour le rendre cliquable facilement*/
+  border-radius: 6px;/*coins arrodis pour les liens*/
+  transition: background-color 0.3s ease;/*effet de transition douce quand on change le fond au survol*/
+}
+
+.navbar ul li a:hover,
+.navbar ul li a.active {
+   background-color: rgba(0,0,0,0.4);
+  /*change la couleur du fond au survol ou si le lien est actif(selectionné)*/
+}
+#nav-menu {
+  display: none; /* caché par défaut en mobile */
+}
+#nav-menu.active {
+  display: block; /*il devient visible qund on lui ajoute la classe active (par js généralement) */
+}
+
+/* ACCUEIL - Image plein écran avec overlay */
+/*SECTION ACCUEIL */
+
+/* Conteneur principal de la section accueil */
+#accueil .accueil {
+  height: 100vh; /* Prend toute la hauteur de l'écran */
+  position: relative; /* Position relative pour les éléments absoluts enfants */
+  overflow: hidden; /* Cache tout contenu qui dépasse */
+  background-image: url('http://localhost/patisserie_douceur/assets/images/fond.jpg'); /* Image de fond */
+  background-size: cover; /* Couvre tout l'espace disponible */
+  background-position: center; /* Centre l'image */
+  display: flex; /* Active flexbox */
+  justify-content: center; /* Centre horizontalement */
+  align-items: center; /* Centre verticalement */
+}
+
+/* Overlay semi-transparent sur l'image de fond */
+#accueil .overlay {
+  position: absolute; /* Position absolue par rapport au parent */
+  top: 0; /* Aligné en haut */
+  left: 0; /* Aligné à gauche */
+  width: 100%; /* Pleine largeur */
+  height: 100%; /* Pleine hauteur */
+  background-color: rgba(0,0,0,0.4); /* Noir semi-transparent (40%) */
+  display: flex; /* Active flexbox */
+  flex-direction: column; /* Organise les enfants en colonne */
+  justify-content: center; /* Centre verticalement */
+  align-items: center; /* Centre horizontalement */
+  color: white; /* Texte blanc */
+  text-align: center; /* Alignement du texte au centre */
+  z-index: 2; /* S'assure que l'overlay est au-dessus de l'image */
+}
+
+/* Style du titre principal */
+.titre-accueil {
+  font-size: 3rem; /* Taille très grande */
+  font-weight: 900; /* Texte très gras */
+  margin-bottom: 15px; /* Espace en dessous */
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.3); /* Ombre portée pour meilleure lisibilité */
+}
+
+/* Style du slogan */
+.slogan-accueil {
+  font-size: 1.5rem; /* Taille augmentée */
+  font-style: italic; /* Texte en italique */
+  font-weight: 500; /* Poids moyen */
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.2); /* Ombre légère */
+}
+
+/* SECTION MENU*/
+
+/* Conteneur principal des catégories de menu */
+.menu-container {
+  display: grid; /* Utilise CSS Grid */
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Colonnes responsives */
+  gap: 40px; /* Espace entre les éléments */
+  padding: 0 20px; /* Padding gauche/droite */
+}
+
+/* Bloc de catégorie individuel */
+.menu-block {
+  background-color: #f9e7ef; /* Couleur de fond */
+  border-radius: 10px; /* Coins arrondis */
+  border: 1px solid #ddd; /* Bordure légère */
+  padding: 20px; /* Espacement intérieur */
+  cursor: pointer; /* Curseur en forme de main */
+  transition: transform 0.2s, box-shadow 0.2s; /* Animation fluide */
+  aspect-ratio: 1/1; /* Carré parfait */
+  display: flex; /* Active flexbox */
+  flex-direction: column; /* Organise en colonne */
+  justify-content: center; /* Centre verticalement */
+  align-items: center; /* Centre horizontalement */
+  text-align: center; /* Texte centré */
+}
+
+/* Effet au survol */
+.menu-block:hover {
+  transform: scale(1.05); /* Légère augmentation de taille */
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2); /* Ombre portée */
+}
+
+/* Titre dans le bloc menu */
+.menu-block h2 {
+  color: #b02e6a; /* Couleur rose foncé */
+  font-weight: 700; /* Gras */
+  font-size: 1.2rem; /* Taille du texte */
+  margin: 0 0 10px 0; /* Marge uniquement en bas */
+  overflow: hidden; /* Cache le texte qui dépasse */
+  text-overflow: ellipsis; /* ... si le texte coupé */
+  display: -webkit-box; /* Compatibilité anciens navigateurs */
+  -webkit-line-clamp: 2; /* Limite à 2 lignes */
+  -webkit-box-orient: vertical; /* Orientation verticale */
+}
+
+/* Grille des produits (cachée par défaut) */
+.prix {
+  font-weight: bold;
+  color: #cc0066;
+  font-size: 1.2rem;
+  margin: 10px 0;
+}
+.produits-grille {
+   display: grid;
+  grid-template-columns: repeat(3, 1fr); /* Toujours 3 colonnes */
+  gap: 15px; /* Espace entre produits */
+  margin-top: 15px; /* Espace au-dessus */
+  padding: 10px; /* Espacement intérieur */
+}
+
+/* Carte de produit individuelle */
+.produit-menu {
+  border: 1px solid #ddd;
+  padding: 10px;
+  background-color: #fff0f6; /* Couleur de fond */
+  border-radius: 12px; /* Coins arrondis */
+  padding-bottom: 10px; /* Espace en bas */
+  overflow: hidden; /* Cache le contenu qui dépasse */
+  transition: transform 0.2s ease, box-shadow 0.3s ease; /* Animation fluide */
+}
+
+/* Effet au survol */
+.produit-menu:hover {
+  transform: scale(1.05); /* Légère augmentation de taille */
+  box-shadow: 0 4px 14px rgba(214, 51, 132, 0.4); /* Ombre colorée */
+}
+
+/* Image du produit */
+.produit-menu img {
+  max-width: 100%; /* Pleine largeur */
+  border-radius: 8px;
+  height: 110px; /* Hauteur fixe */
+  object-fit: cover; /* Couvre l'espace sans déformation */
+  border-bottom: 2px solid #d63384; /* Bordure colorée en bas */
+}
+
+/* Description du produit */
+.produit-menu p {
+  margin: 10px auto; /* Marge verticale, centrage horizontal */
+  font-weight: 600; /* Demi-gras */
+  color: #d63384; /* Couleur rose */
+  font-size: 0.9rem; /* Taille réduite */
+}
+/* Conteneur principal du panier */
+.panier-container {
+    max-width: 400px;       /* largeur maximale sur desktop */
+    width: 90%;             /* responsive sur mobile */
+    margin: 20px auto;      /* centré horizontalement avec un peu de marge verticale */
+    padding: 15px;
+    box-sizing: border-box;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+
+/* Panier complet */
+.panier {
+    width: 100%;            /* prend toute la largeur du container */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Chaque produit dans le panier */
+.panier-item {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    background: #fafafa;
+    gap: 8px;
+    width: 100%;            /* s’adapte au conteneur */
+    box-sizing: border-box;
+}
+
+/* Ligne principale : nom + prix */
+.ligne-principale {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+/* Nom du produit */
+.produit-nom {
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 70%;         /* prend maximum 70% de la ligne */
+}
+
+/* Prix du produit */
+.produit-prix {
+    color: #e67e22;
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+/* Info produit (quantité, unité, etc.) */
+.panier-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.panier-info .nom {
+    font-weight: bold;
+    min-width: 100px;
+}
+
+.panier-info .quantite {
+    color: #666;
+    font-size: 16px;
+}
+
+.panier-info .prix {
+    color: #d63384;
+    font-weight: bold;
+    min-width: 60px;
+    font-size: 14px;
+}
+
+/* Message / commentaire */
+.panier-item textarea {
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    resize: vertical;
+    min-height: 40px;
+    width: 100%;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+/* Bouton supprimer */
+.btn-suppr {
+    margin-top: 5px;
+    background: #cc0066;
+    color: white;
+    border: none;
+    padding: 5px 8px;
+    cursor: pointer;
+    border-radius: 5px;
+    align-self: flex-end;
+}
+
+.btn-suppr:hover {
+    background: #a50052;
+}
+
+/* Adaptation des inputs et produits à l’intérieur du panier */
+.panier-container input,
+.panier-container .produit {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+
+
+
+/* VERSION MOBILE  */
+
+@media (max-width: 768px) {
+  /* Adaptation du titre */
+  .titre-accueil {
+    font-size: 2rem; /* Taille réduite */
+  }
+  
+  /* Adaptation du slogan */
+  .slogan-accueil {
+    font-size: 1.2rem; /* Taille réduite */
+  }
+
+  /* Menu sur une seule colonne */
+  .menu-container {
+    grid-template-columns: 1fr; /* Une seule colonne */
+  }
+
+  /* Adaptation des blocs */
+  .menu-block {
+    aspect-ratio: auto; /* Ratio libre */
+    min-width: 100%; /* Pleine largeur */
+  }
+
+  /* 2 colonnes pour les produits */
+  .produits-grille {
+       gap: 10px; /* Espace réduit sur mobile */
+    padding: 5px;
+  }
+   .produit-menu {
+    padding: 8px;
+  }
+}
+
+
+/* Pour très petits écrans */
+@media (max-width: 480px) {
+  /* Une seule colonne pour les produits */
+  .produits-grille {
+    grid-template-columns: 1fr; /* Une colonne */
+}
+}
+
+/* Bouton Retour */
+#btn-retour {
+  display: none;
+  position: fixed;
+  bottom: 20px; /* distance fixe depuis le bas */
+  left: 50%;
+  transform: translateX(-50%); /* pour centrer horizontalement */
+  z-index: 1000;
+  background-color: #d63384;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+/* Mode plein écran */
+.menu-block.fullscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 999;
+  background-color: #fff0f6;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+
+
+/* FORMULAIRE COMMANDER */
+.commande-formulaire {
+  max-width: 500px;
+  background-color: white;
+  margin: 0 auto 50px;/*centré horizontablement (auto) avec un espace de 50px en bas*/
+  padding: 30px 25px;/*espace intérieur haut et bas*/
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(214, 51, 132, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;/*espace entre chaque élément du formulaire*/
+}
+
+.commande-formulaire label {
+  font-weight: 600;
+  color: #b02e6a;
+}
+
+.commande-formulaire input,
+.commande-formulaire textarea {
+  padding: 10px 12px;
+  border: 2px solid #d63384;
+  border-radius: 8px;
+  font-size: 1rem;/*taille normal de la police*/
+  resize: vertical;/*permet de redimentionner seulement verticalement le texterea*/
+}
+
+.commande-formulaire input:focus,
+.commande-formulaire textarea:focus {
+  outline: none;/*supprime le contour bleu par defaut lors du focus */
+  border-color: #b02e6a;/*bordure change de couleur au focus*/
+  box-shadow: 0 0 8px #d63384;
+}
+
+.commande-formulaire button {
+  margin-top: 15px;/*espace au dessus du bouton*/
+  padding: 12px 0;/*hauteur du bouton , pas de padding horizontal*/
+  background-color: #d63384;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-weight: 700;
+  font-size: 1.2rem;
+  cursor: pointer;/*main qui apparait au survol*/
+  transition: background-color 0.3s ease;
+}
+
+.commande-formulaire button:hover {
+  background-color: #b02e6a;/*le bouton devient un peu plus foncé au survol*/
+}
+
+/* CONTACT */
+#contact {
+  max-width: 600px;
+  margin: 50px auto 70px;
+  background-color: white;
+  padding: 25px 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(214, 51, 132, 0.3);
+  color: #4a1d3e;
+  font-size: 1.1rem;
+}
+
+#contact p {
+  margin-bottom: 12px;/*espace en bas de chaque paragraphe*/
+  font-weight: 600;
+}
+
+
+
+/* RESPONSIVE */
+@media screen and (max-width: 768px) {/*ecrans ≤768px */
+  .menu-categories {
+    flex-direction: column;/*empile les éléménts*/
+    align-items: center;/*centre les éléments*/
+  }
+
+  .menu-block {
+    width: 90%;/*retrecit le bloc menu*/
+  }
+
+  .produit-menu {
+    width: 45%;/*deux poduits par ligne*/
+  }
+
+  .commande-formulaire {
+    width: 90%;/*le formulaire prend presque toute la largeur*/
+  }
+}
+
+@media screen and (max-width: 600px) {
+  footer {
+    font-size: 14px;/*plus petit texte*/
+    padding: 15px 10px;/*moins d'espace*/
+  }
+
+  .produit-menu {
+    width: 100%;
+  }
+}
+.retour-container {
+  text-align: center;
+  margin: 50px 0 20px;
+}
+
+.btn-retour {
+  background-color: #d63384;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-retour:hover {
+  background-color: #b02e6a;
+}
+.logo-rond {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 1001;/*passe au dessus du contenu*/
+}
+
+.logo-rond img {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;/*garde l'image bien cadré*/
+  border-radius: 50%;/*rond parfait*/
+  border: 3px solid white;/*bordure blanche*/
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+}
+.hamburger {
+  display: none;/*caché sur desktop*/
+  flex-direction: column;
+  justify-content: space-around;
+  width: 28px;
+  height: 22px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 30px;
+  z-index: 1100;
+}
+
+.hamburger .bar {
+  width: 100%;
+  height: 3px;
+  background-color: white;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+@media screen and (max-width: 768px) {
+  .navbar ul {
+    flex-direction: column;/*vertical*/
+    position: fixed;
+    top: 60px;
+    left: -100%;/*hors ecran*/
+    width: 100%;
+    height: calc(100vh - 60px);/*prend tout l'ecran sauf le haut*/
+     background-color: rgba(0,0,0,0.4);
+    padding-top: 20px;
+    gap: 30px;
+    transition: left 0.3s ease;
+  }
+
+  .navbar ul.show {
+    left: 0;/*fait apparaitre le menu*/
+  }
+
+  .hamburger {
+    display: flex;/*affiche le bouton hamburger*/
+  }
+}
+.search-container {
+  text-align: center;
+  margin: 30px 0;
+}
+
+#search {
+  width: 80%;
+  max-width: 400px;
+  padding: 12px 20px;
+  font-size: 1.1rem;
+  border: 2px solid #d63384;
+  border-radius: 30px;
+  box-shadow: 0 2px 8px rgba(214, 51, 132, 0.3);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#search:focus {
+  outline: none;
+  border-color: #b02e6a;
+  box-shadow: 0 0 12px #d63384;
+}
+.panier {
+  position: fixed;
+  top: 100px;
+  right: 20px;
+  width: 280px;
+  max-height: 400px;
+  background: #fff0f6;
+  border: 2px solid #ff99cc;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 4px 12px rgba(214, 51, 132, 0.3);
+  overflow-y: auto;
+  font-size: 0.95rem;
+  color: #4a1d3e;
+  z-index: 999;
+}
+.panier-actions {
+  display: flex;
+  justify-content: space-between;/*espace entre les deux boutons*/
+  margin-top: 20px;
+  padding: 0 10px;
+}
+
+.panier h3 {
+  text-align: center;
+  margin-top: 0;
+  color: #d63384;
+  font-weight: 700;
+}
+
+.panier ul {
+  list-style: none;
+  padding-left: 0;
+  max-height: 280px;
+  overflow-y: auto;
+  margin-bottom: 10px;
+}
+
+.panier ul li {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+} 
+
+.panier ul li button {
+  background: transparent;
+  border: none;
+  color: #b02e6a;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+#vider-panier {
+   padding: 8px 10px;
+  background: #d63384;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+ }
+#valider-panier {
+  padding: 8px 10px;
+  background: #d63384;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  
+}
+
+#vider-panier:hover {
+  background: #b02e6a;
+}
+ #toggle-panier {
+      position: fixed;
+      top: 40px;
+      right: 20px;
+      background: #ff99cc;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      z-index: 1000;
+    }
+
+    .ajouter-panier {
+      background: #cc0066;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 5px;
+    }
+.btn-ajouter {
+  margin: 10px auto;
+  padding: 10px 15px;
+  background-color: #f59bc2;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  max-width: 180px;
+  width: 100%;
+  display: block;
+  align-self: center;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-ajouter:hover {
+  background-color: #b02e6a;
+  transform: scale(1.05);
+}
+.btn-ajouter:active {
+  background-color: #8c2453;
+  transform: scale(0.98);
+}
+/* === Styles pour la page Contact === */
+
+#contact {
+  max-width: 700px;
+  background: #fff;
+  padding: 30px 40px;
+  margin: 50px auto 50px;
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(214, 51, 132, 0.2);
+  color: #4a1d3e;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#contact h1.section-title {
+  text-align: center;
+  color: #d63384;
+  margin-bottom: 30px;
+  font-size: 2.5rem;
+  font-weight: 700;
+  text-shadow: 1px 1px 3px rgba(214, 51, 132, 0.3);
+}
+
+#contact p {
+  font-size: 1.1rem;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.icon {
+  font-size: 1.5rem;
+  color: #d63384;
+  min-width: 30px;
+  text-align: center;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 25px;
+}
+
+.social-links a {
+  color: white;
+  background-color: #d63384;
+  padding: 10px 16px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 1.3rem;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+}
+
+.social-links a:hover {
+  background-color: #b02e6a;
+}
+
+.retour-container {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.btn-retour {
+  background-color: #d63384;
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-retour:hover {
+  background-color: #b02e6a;
+}
+/* === Contact Section améliorée === */
+.contact-section {
+  max-width: 720px;
+  background: #fff9fb;
+  padding: 40px 50px;
+  margin: 60px auto 60px;
+  border-radius: 25px;
+  box-shadow:
+    0 10px 20px rgba(214, 51, 132, 0.12),
+    0 6px 6px rgba(214, 51, 132, 0.08);
+  color: #53254c;
+  font-family: 'Poppins', sans-serif;
+  letter-spacing: 0.02em;
+  line-height: 1.7;
+  transition: box-shadow 0.3s ease;
+}
+
+.contact-section:hover {
+  box-shadow:
+    0 15px 30px rgba(214, 51, 132, 0.25),
+    0 10px 10px rgba(214, 51, 132, 0.15);
+}
+
+.contact-section .section-title {
+  font-size: 3.0rem;
+  font-weight: 900;
+  color: #c2185b;
+  margin-bottom: 35px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-shadow: 1px 1px 3px rgba(194, 24, 91, 0.25);
+}
+
+.contact-section p {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #6a3c63;
+  transition: color 0.3s ease;
+}
+
+.contact-section p a {
+  color: #b83e8d;
+  text-decoration: none;
+  font-weight: 700;
+  border-bottom: 1.5px solid transparent;
+  transition: border-bottom-color 0.3s ease;
+}
+
+.contact-section p a:hover,
+.contact-section p a:focus {
+  border-bottom-color: #b83e8d;
+  outline: none;
+  color: #d63384;
+}
+
+.icon {
+  font-size: 1.7rem;
+  min-width: 34px;
+  color: #d63384;
+  text-align: center;
+  user-select: none;
+}
+
+/* Social links stylées */
+.social-links {
+  margin-top: 35px;
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+}
+
+.social-links a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 48px;
+  height: 48px;
+  background: #d63384;
+  color: white;
+  font-size: 1.8rem;
+  border-radius: 50%;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(214, 51, 132, 0.3);
+  transition: background-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.social-links a:hover,
+.social-links a:focus {
+  background-color: #a62261;
+  box-shadow: 0 6px 20px rgba(166, 34, 97, 0.5);
+  outline: none;
+}
+
+/* Bouton retour */
+.retour-container {
+  text-align: center;
+  margin-top: 50px;
+}
+
+.btn-retour {
+  background-color: #d63384;
+  color: white;
+  border: none;
+  padding: 14px 32px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(214, 51, 132, 0.4);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-retour:hover,
+.btn-retour:focus {
+  background-color: #a62261;
+  box-shadow: 0 6px 20px rgba(166, 34, 97, 0.7);
+  outline: none;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .contact-section {
+    padding: 30px 20px;
+  }
+
+  .contact-section .section-title {
+    font-size: 2.2rem;
+  }
+
+  .social-links a {
+    width: 42px;
+    height: 42px;
+    font-size: 1.5rem;
+  }
+}
+.btn-ajouter {
+  background-color: #ff00a2;
+  color: white;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 10px;
+  display: block;
+  width: 100%;
+  max-width: 200px;
+}
+
+@media screen and (max-width: 600px) {
+  .btn-ajouter {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+}
+#panier {
+  display: none;
+  border: 1px solid #ccc;
+  padding: 10px;
+  margin: 20px auto;
+  background-color: #fff8f8;
+  max-width: 400px;
+}
+/* --- STYLE POUR LE FORMULAIRE DE COMMANDE --- */
+.commande h3{
+text-align: center;
+}
+.commande-formulaire {
+  max-width: 600px;  
+  margin: 30px auto;
+  background: #fff0f6;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(255, 0, 98, 0.1);
+}
+
+.commande-formulaire label {
+  display: block;
+  margin-bottom: 6px;
+  color: #b30059;
+  font-weight: bold;
+}
+
+.commande-formulaire input,
+.commande-formulaire textarea,
+.commande-formulaire select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-family: inherit;
+}
+
+.commande-formulaire button {
+  background-color: #ff66a3;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.commande-formulaire button:hover {
+  background-color: #e60073;
+}
+
+/* Animation douce à l’apparition */
+.commande-formulaire {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 1s ease forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Style du titre */
+.section-title {
+  text-align: center;
+  color: #b30059;
+  font-size: 2em;
+  margin-top: 20px;
+}
+
+/* Responsive mobile */
+@media (max-width: 600px) {
+  .commande-formulaire {
+    padding:15px;
+}
+}
+tr.livreed {
+  background-color: #e9ffe9;
+  columns: #999;
+}
+/* === Interface de Connexion Livreur === */
+.login-container {
+  background-color: white;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(214, 51, 132, 0.2);
+  width: 100%;
+  max-width: 400px;
+  margin: 80px auto;
+  text-align: center;
+}
+
+.login-container h1 {
+  margin-bottom: 20px;
+  color: #d63384;
+  font-size: 26px;
+}
+/*les champs prennent toute la largeur du bloc*/
+.login-container input[type="text"],
+.login-container input[type="password"] {
+  width: 100%;
+
+  padding: 12px;/*ajoute de l'espace à l'interieur du champ*/
+  margin: 10px 0 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.login-container button {
+  background-color: #d63384;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.login-container button:hover {
+  background-color: #b0296d;
+}
+
+.login-container .error-message {
+  color: #e74c3c;
+  margin-top: 10px;
+  font-weight:bold;
+}
+/* Style de la barre de navigation */
+
+.navbar {
+   background-color: rgba(0,0,0,0.4);
+  padding: 15px 30px;
+  box-shadow: 0 2px 6px rgba(216, 27, 96, 0.4);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Liste horizontale */
+#nav-menu {
+  display: flex;/*les éléments du menu sont alignés horizontablement grâce à flex*/
+  gap: 40px;
+  list-style: none;/*enlève les puces des éléments*/
+  margin: 0;
+  padding: 0;
+}
+
+table {
+  border-collapse: collapse;/*supprime les espaces entre les bordures internes du tableau pour un style net*/
+  width: auto;
+  max-width: 350px;
+  margin: 15px auto;/*centre le tbleau horizontablement avec 15px d'espace vertical*/
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;/*utilise une police lisible et moderne*/
+  background-color: #fff0f6;
+  border: 2px solid #ff99cc;/*bordure rose clair*/
+  border-radius: 8px;/*coins legèrement arrondis*/
+  box-shadow: 0 0 8px rgba(255, 0, 128, 0.15);
+}
+
+th, td {
+  padding: 8px 12px;/*espace intérieur dans chaque cellule: 8px en haut/bas et 12px gauche/droite*/
+  text-align: left;/*texte aligné à gauche*/
+  border-bottom: 1px solid #ff99cc;
+}
+
+th {
+  background-color: #ff66a3;
+  color: #fff;
+  font-weight: 600;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #ffe0f0;
+}
+
+tbody tr:hover {
+  background-color: #ffb6d9;
+  cursor:default;
+}
+/* HEADER */
+.header {
+    background-color: #ffb6c1;
+    padding: 15px 20px;
+    text-align: center;
+}
+.header h1 {
+    color: white;
+    margin: 0;
+}
+.header nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+    font-weight: bold;
+}
+.header nav a.active {
+    text-decoration: underline;
+}
+
+/* SECTION À PROPOS */
+/* Ajustements mobile pour la page À propos */
+@media (max-width: 768px) {
+  .header h1 {
+    font-size: 2.5rem ; /* Réduit le titre principal */
+  }
+  nav a {
+    font-size: 1.2rem ; /* Taille des liens du menu */
+  }
+  .apropos h2 {
+    font-size: 2rem ; /* Taille du titre "À propos" */
+  }
+  .apropos h3 {
+    font-size: 1.5rem ; /* Taille des sous-titres */
+  }
+  .apropos p, .apropos li {
+    font-size: 0.9rem ; /* Texte plus petit */
+    line-height: 1.4; /* Meilleure lisibilité */
+  }
+  .stats h3 {
+    font-size: 1.8rem ; /* Réduit les chiffres */
+  }
+  .stats p {
+    font-size: 0.8rem ; /* Légendes plus petites */
+}
+}
+
+.apropos {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffe4ec;
+    padding: 40px;
+    border-radius: 10px;
+    margin: 40px auto;
+    max-width: 1000px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.apropos-texte {
+    flex: 1;
+    padding-right: 20px;
+}
+.apropos-texte h2 {
+    color: #d63384;
+}
+.apropos-nav {
+  list-style: none;
+}
+.apropos-texte ul {
+    list-style: none;
+    padding: 0;
+}
+.apropos-texte li {
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+.apropos-image {
+    flex: 1;
+    text-align: center;
+}
+.apropos-image img {
+    max-width: 100%;
+    border-radius: 10px;
+}
+
+/* STATISTIQUES */
+.stats {
+    display: flex;
+    justify-content: center;
+    background: #ffb6c1;
+    padding: 30px 0;
+    margin-top: 20px;
+    color: white;
+}
+.stats div {
+    margin: 0 20px;
+    text-align: center;
+}
+.stats h3 {
+    font-size: 28px;
+    margin: 0;
+}
+
+/* FOOTER */
+.footer {
+    background: #ffb6c1;
+    text-align: center;
+    padding: 15px;
+    color: white;
+}
+
+
