@@ -14,7 +14,7 @@
   <p><span class="icon">📍</span> <strong>Adresse :</strong> Kalaban Coura</p>
   <p><span class="icon">📞</span> <strong>Téléphone :</strong> <a href="tel:+22394445250">94445250</a></p>
   <p><span class="icon">📱</span> <strong>WhatsApp :</strong> <a href="https://wa.me/22394445250" target="_blank">94445250</a></p>
-  <p><span class="icon">📧</span> <strong>Email :</strong> <a href="mailto:fantamacalou2023@gmail.com">pastisseriedouceur@gmail.com</a></p>
+  <p><span class="icon">📧</span> <strong>Email :</strong> <a href="mailto:fantamacalou2023@gmail.com">fantamacalou2023@gmail.com</a></p>
 
   <div class="social-links" aria-label="Réseaux sociaux">
     <a href="https://facebook.com/patisseriedouceur" target="_blank" title="Facebook" aria-label="Facebook">📘</a>

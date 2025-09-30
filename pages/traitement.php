@@ -1,8 +1,8 @@
 <?php
-/**
- * fichier :  traitement.php
- * objectif : traiter la soumission du formulaire de commande et insère la commande en base de donnée et envoie 
- * un sms de confirmation
+/*
+  fichier :  traitement.php
+  objectif : traiter la soumission du formulaire de commande et insère la commande en base de donnée et envoie 
+  un sms de confirmation
  */
 session_start();//activation du session pour gestion du panier
 
@@ -39,7 +39,7 @@ $paiement = htmlspecialchars(trim($_POST['paiement'] ?? ''));
 if (!empty($_POST['panier_json'])) {
     $panier = json_decode($_POST['panier_json'], true);//debogage du JSON contenant le panier
 
-    //Réinitialisation des tableaux pour le traitement traditionnel
+    //Réinitialisation des tableaux pour le traitement 
     $_POST['id_produit'] = [];
     $_POST['quantite'] = [];
     $_POST['message_produit'] = []; 
@@ -52,7 +52,7 @@ if (!empty($_POST['panier_json'])) {
     }
 }
 
-// Récupération des produits et quantités
+// Récupération des produits et quantité
 $ids = $_POST['id_produit'] ?? [];
 $quantites = $_POST['quantite'] ?? [];
 $messages_produits = $_POST['message_produit'] ?? []; 
@@ -72,9 +72,17 @@ if (empty($ids) || empty($quantites)) {
 }
 
 // 1. INSÉREZ LA COMMANDE PRINCIPALE
+/* Prépare la requête SQL pour insérer une nouvelle commande dans la table 'commandes'
+Les colonnes cibles sont spécifiées : nom, telephone, adresse, message, paiement, date_commande, statut
+ Les valeurs sont insérées via des paramètres placeholder (?) pour éviter les injections SQL*/ 
 $sql_commande = "INSERT INTO commandes (nom, telephone, adresse, message, paiement, date_commande, statut) 
                  VALUES (?, ?, ?, ?, ?, NOW(), 'en attente')";
+
+//prépare la requête SQL via PDO pour l'exécution sécurisée                 
 $stmt_commande = $pdo->prepare($sql_commande);
+
+/* Exécute la requête en remplaçant les placeholders (?) par les valeurs réelles du tableau
+Les variables sont passées dans l'ordre correspondant aux placeholders */
 $stmt_commande->execute([$nom, $telephone, $adresse, $message, $paiement]);
 
 // 2. RÉCUPÉREZ L'ID DE LA NOUVELLE COMMANDE
@@ -98,32 +106,6 @@ foreach ($ids as $index => $id_produit) {
         ]);
     }
 }
-
-// ENVOI SMS DE CONFIRMATION 
-try {
-    require_once '../config/fonctions_sms.php';
-    
-    // Formatage du numéro de téléphone
-    $numero_client = preg_replace('/[^0-9]/',  '', $telephone);
-    
-    //adaptation du format pour le mali
-    if (substr($numero_client, 0, 3) == '223') {
-        $numero_client = '+' . $numero_client;
-    } elseif (substr($numero_client, 0, 1) == '7' || substr($numero_client, 0, 1) == '9') {
-        $numero_client = '+223' . $numero_client;
-    } else {
-        error_log("Format de numéro invalide : " . $telephone);
-        $numero_client = null;
-    }
-    
-    if ($numero_client) {
-        $message_sms = "Merci $nom pour votre commande chez Douceur Patisserie ! Le livreur vous contactera rapidement. 🎂";
-        envoyerSMS($numero_client, $message_sms);
-    }
-} catch (Exception $e) {
-    error_log("Erreur envoi SMS: " . $e->getMessage());
-}
-
 // Vider le panier en session (si utilisé)
 unset($_SESSION['panier']);
 ?>
@@ -175,9 +157,33 @@ unset($_SESSION['panier']);
   </style>
 </head>
 <body>
+  <?php
+    try {
+        require_once '../config/fonctions_sms.php';
+        
+        // Formatage du numéro de téléphone
+        $numero_client = preg_replace('/[^0-9]/',  '', $telephone);
+        
+        if (substr($numero_client, 0, 3) == '223') {
+            $numero_client = '+' . $numero_client;
+        } elseif (substr($numero_client, 0, 1) == '7' || substr($numero_client, 0, 1) == '9') {
+            $numero_client = '+223' . $numero_client;
+        } else {
+            $numero_client = null;
+        }
+        
+        if ($numero_client) {
+            $message_sms = "Merci $nom pour votre commande chez Douceur Patisserie 🍯! Le livreur vous contactera rapidement. 🏍️";
+            envoyerSMS($numero_client, $message_sms);
+        }
+    } catch (Exception $e) {
+        echo "<div style='color: red;'>Erreur SMS: " . $e->getMessage() . "</div>";
+    }
+    ?>
   <div class="confirmation">
-    <h2>🎉 Merci pour votre commande !</h2>
+    <h2>🎉 Merci pour votre commande 🎊!</h2>
     <p>Nous avons bien reçu votre demande et nous vous contacterons rapidement.</p>
+    
     <a href="../pages/index.php" class="btn-retour">← Retour à l'accueil</a>
   </div>
 </body>

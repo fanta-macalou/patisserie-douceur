@@ -78,6 +78,9 @@ body {
   background-image: url('http://localhost/patisserie_douceur/assets/images/fond.jpg'); /* Image de fond */
   background-size: cover; /* Couvre tout l'espace disponible */
   background-position: center; /* Centre l'image */
+  background-repeat: no-repeat;  /* Pas de répétition */
+  background-attachment: fixed;  /* Fixe pendant le scroll */
+  min-height: 100vh;            /* Prend toute la hauteur */
   display: flex; /* Active flexbox */
   justify-content: center; /* Centre horizontalement */
   align-items: center; /* Centre verticalement */

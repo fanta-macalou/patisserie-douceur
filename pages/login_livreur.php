@@ -19,13 +19,15 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   $stmt->execute([$email]);
   $livreur = $stmt->fetch(PDO::FETCH_ASSOC);
 
-  // Vérifie le mot de passe
-  if ($livreur && password_verify($mot_de_passe, $livreur['mot_de_passe'])) {
-    $_SESSION['livreur_id'] = $livreur['id'];
-    header("Location: ../pages/livreur.php");
+  if ($livreur && password_verify($mot_de_passe, $livreur['mot_de_passe'])) { // Vérifie si un livreur a été trouvé et si le mot de passe correspond
+    $_SESSION['livreur_id'] = $livreur['id'];//stocke l'ID du livreur dans la session pour maintenir la connexion
+    header("Location: ../pages/livreur.php");//redirige le livreur vers son interface principale
+    
+    //arrête l'exécution du script pour éviter toute continuation indésirable
     exit();
+
   } else {
-    $erreur = "Identifiants incorrects.";
+    $erreur = "Identifiants incorrects.";//si identifiants incorrectes, prepare un message d'erreur 
   }
 }
 ?>

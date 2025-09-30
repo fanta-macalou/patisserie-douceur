@@ -1,40 +1,20 @@
 <?php
-// fonctions_sms.php - Version sécurisée GitHub
+// fonctions_sms.php 
+require_once __DIR__ . '/../lib/twilio-php-main/src/Twilio/autoload.php';
 
 use Twilio\Rest\Client;
 
-$autoload = __DIR__ . '/../lib/twilio-php-main/src/Twilio/autoload.php';
-if (file_exists($autoload)) {
-    require_once $autoload;
-} else {
-    error_log("Twilio autoload non trouvé. Mode simulation activé.");
-}
-
 function envoyerSMS($numeroDestinataire, $message) {
-    // 🔒 SÉCURISÉ : Les identifiants viennent des variables d'environnement
-    $account_sid = getenv('TWILIO_ACCOUNT_SID'); 
-    $auth_token = getenv('TWILIO_AUTH_TOKEN'); 
-    $twilio_number = getenv('TWILIO_PHONE_NUMBER');
+// Identifiants Twilio (version démo - non sécurisée mais pratique pour les tests)
+$account_sid = 'ACd41ffc7110fc467e72c75062b7256a28'; 
+$auth_token = '30fe90acda8b2e834a8ebe86c376a578'; 
+$twilio_number = '+17622401528'; 
 
-    // Mode simulation si pas configuré (pour GitHub)
-    if (!$account_sid || !$auth_token) {
-        echo "<div style='padding:10px; border:2px solid green; margin:10px;'>
-              [Simulation SMS] Envoyé à $numeroDestinataire : $message
-              </div>";
-        return true;
-    }
-
-    // Code réel Twilio (seulement en production)
-    try {
-        $client = new Client($account_sid, $auth_token);
-        $client->messages->create($numeroDestinataire, [
-            'from' => $twilio_number,
-            'body' => $message
-        ]);
-        return true;
-    } catch (Exception $e) {
-        error_log("Erreur SMS: " . $e->getMessage());
-        return false;
-    }
+  // Simulation de l'envoi du SMS pour la démo
+echo "<div style='padding:10px; border:2px solid green; margin:10px;'>
+      [Simulation SMS] Envoyé à $numeroDestinataire : $message
+      </div>";
+// Retourne true comme si le SMS avait été envoyé avec succès
+return true;
 }
 ?>

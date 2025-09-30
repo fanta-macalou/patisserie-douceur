@@ -3,7 +3,6 @@ Pâtisserie Douceur - Application web de gestion des commandes et livraisons
 Auteur : Fanta Macalou
 Stage : Solutions2IS - 24/07/2025-24/09/2025
 
-
 1. Objectif du projet
 Le projet a pour objectif de faciliter la gestion des commandes et produits d'une pâtisserie.
 Les clients peuvent consulter le menu, passer une commande en ligne, et recevoir une confirmation (simulation SMS).
